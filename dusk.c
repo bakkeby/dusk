@@ -1326,8 +1326,12 @@ clientmessage(XEvent *e)
 				unswallow(&((Arg) { .v = s }));
 				setclientnetstate(s, 0);
 			}
-			if (ISINVISIBLE(c) && c->scratchkey) {
-				togglescratch(&((Arg) {.v = (const char*[]){ &c->scratchkey, NULL } }));
+			if (c->scratchkey) {
+				if (ISINVISIBLE(c)) {
+					togglescratch(&((Arg) {.v = (const char*[]){ &c->scratchkey, NULL } }));
+				} else if (!ISVISIBLE(c)) {
+					movetows(c, selws, 0);
+				}
 			}
 			if (HIDDEN(c)) {
 				reveal(c);
