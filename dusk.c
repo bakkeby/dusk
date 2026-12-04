@@ -2888,6 +2888,7 @@ propertynotify(XEvent *e)
 		}
 		if (ev->atom == XA_WM_NAME || ev->atom == netatom[NetWMName]) {
 			updatetitle(c);
+			drawbar(c->ws->mon);
 			if (!reapplyrules(c) && c == c->ws->sel)
 				drawbar(c->ws->mon);
 		}
